@@ -1,0 +1,625 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Demande Ionique test</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: fiche de réglage en colonne unique, lisible au poste (téléphone), puis historique partagé en tableau. */
+:root{
+  --bg:#eceff3; --surface:#ffffff; --fg:#16202b; --muted:#566574; --line:#d3dae1;
+  --accent:#1d4f91; --accent-fg:#ffffff;
+  --band-a:#0d3a70; --band-b:#1a5a36; --band-c:#3b4a58; --band-fg:#ffffff;
+  --ok:#17703a; --ok-bg:#e3f2e9;
+  --warn:#9c5200; --warn-bg:#fcefd9;
+  --bad:#b3261e; --bad-bg:#fae5e3;
+  --out:#44525f; --out-bg:#e8ecf0;
+  --t-pos:#1d4f91; --t-nal:#17703a; --t-bub:#a85a00; --t-fix:#1b6cb5; --t-kym:#7b3fa0;
+  --f-display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e141a; --surface:#17202a; --fg:#e6ecf2; --muted:#9aa9b7; --line:#2a3745;
+    --accent:#6fa9f0; --accent-fg:#0a1520;
+    --band-a:#1c3e63; --band-b:#1d4a32; --band-c:#2c3844; --band-fg:#f1f5f9;
+    --ok:#62d08c; --ok-bg:#12301f;
+    --warn:#f2a64f; --warn-bg:#34250f;
+    --bad:#ff8c82; --bad-bg:#3a1816;
+    --out:#b4c0cb; --out-bg:#222c36;
+    --t-pos:#7db5f5; --t-nal:#62d08c; --t-bub:#f2a64f; --t-fix:#7dbcff; --t-kym:#cba3ec;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e141a; --surface:#17202a; --fg:#e6ecf2; --muted:#9aa9b7; --line:#2a3745;
+  --accent:#6fa9f0; --accent-fg:#0a1520;
+  --band-a:#1c3e63; --band-b:#1d4a32; --band-c:#2c3844; --band-fg:#f1f5f9;
+  --ok:#62d08c; --ok-bg:#12301f;
+  --warn:#f2a64f; --warn-bg:#34250f;
+  --bad:#ff8c82; --bad-bg:#3a1816;
+  --out:#b4c0cb; --out-bg:#222c36;
+  --t-pos:#7db5f5; --t-nal:#62d08c; --t-bub:#f2a64f; --t-fix:#7dbcff; --t-kym:#cba3ec;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--bg); color:var(--fg); font-family:var(--f-body); font-size:15px; line-height:1.45;
+  padding-block:20px 40px;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap{max-width:760px;margin:0 auto;display:grid;gap:18px}
+header h1{font-family:var(--f-display);font-weight:700;font-size:1.9rem;letter-spacing:.01em;margin:0;text-wrap:balance}
+header p{margin:2px 0 0;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.card>h2{margin:0;padding:12px 16px;font-family:var(--f-display);font-weight:600;font-size:1.02rem;letter-spacing:.06em;text-transform:uppercase;color:var(--band-fg);text-wrap:balance}
+.band-a>h2{background:var(--band-a)} .band-b>h2{background:var(--band-b)} .band-c>h2{background:var(--band-c)}
+.body{padding:16px;display:grid;gap:14px}
+label{font-weight:600;font-size:.9rem}
+.field{display:grid;gap:6px;min-width:0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+input{font-family:var(--f-body);color:var(--fg);background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;font-size:1.05rem;width:100%;min-width:0}
+input:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.reading{display:flex;gap:8px}
+.reading input{font-family:var(--f-mono);font-weight:600;font-size:1.7rem;padding:8px 14px}
+button{font-family:var(--f-body);font-weight:600;font-size:.95rem;cursor:pointer;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);padding:10px 14px}
+button:hover{border-color:var(--accent)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.sign{font-family:var(--f-mono);font-size:1.4rem;padding:0 16px}
+.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent);font-size:1.05rem;padding:14px 16px}
+.ranges{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.chip{border:1.5px solid transparent;border-radius:8px;padding:8px 6px;text-align:center;font-size:.82rem;font-weight:600;line-height:1.3;opacity:.6}
+.chip b{display:block;font-family:var(--f-mono);font-size:.95rem}
+.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.warn{background:var(--warn-bg);color:var(--warn)} .chip.bad{background:var(--bad-bg);color:var(--bad)}
+.chip.on{opacity:1;border-color:currentColor}
+.result{border-radius:8px;padding:14px;border:1.5px solid}
+.result[hidden]{display:none!important}
+.result.ok{background:var(--ok-bg);border-color:var(--ok)} .result.warn{background:var(--warn-bg);border-color:var(--warn)} .result.bad{background:var(--bad-bg);border-color:var(--bad)} .result.out{background:var(--out-bg);border-color:var(--out)}
+.result .t{font-weight:700;font-size:1.05rem;margin-bottom:4px}
+.result ul{margin:6px 0 0;padding-left:20px} .result li{margin:3px 0}
+.result p{margin:6px 0 0}
+.tg{font-weight:700}
+.tg.pos{color:var(--t-pos)} .tg.nal{color:var(--t-nal)} .tg.bub{color:var(--t-bub)} .tg.fix{color:var(--t-fix)} .tg.kym{color:var(--t-kym)}
+.timer{display:flex;align-items:center;gap:8px;font-weight:600;font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+.timer svg{flex:none}
+#msg{min-height:1.3em;text-align:center;font-size:.9rem;color:var(--muted)}
+#msg.good{color:var(--ok)} #msg.err{color:var(--bad)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tools .grow{flex:1}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:.85rem;min-width:880px}
+th,td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{background:var(--bg);font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+td .v{font-family:var(--f-mono);font-weight:600;font-size:.95rem}
+td .a{color:var(--muted);font-size:.78rem;display:block;margin-top:2px;max-width:30ch}
+.pill{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;margin-right:6px;vertical-align:baseline}
+.pill.ok{background:var(--ok)} .pill.warn{background:var(--warn)} .pill.bad{background:var(--bad)} .pill.out{background:var(--out)}
+td.nowrap{white-space:nowrap}
+.del{padding:4px 8px;font-size:.8rem}
+.del.armed{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}
+.note{color:var(--muted);font-size:.82rem}
+#state{color:var(--muted);font-size:.9rem;padding:6px 2px}
+.editbar{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--warn-bg);color:var(--warn);border:1.5px solid var(--warn);border-radius:8px;padding:10px 14px;font-weight:600}
+.editbar button{background:var(--surface);color:var(--fg)}
+tr.editing td{background:var(--warn-bg)}
+.rowbtns{display:flex;gap:6px;flex-wrap:wrap}
+@media (max-width:480px){.row2{grid-template-columns:1fr}.reading input{font-size:1.5rem}}
+@media (prefers-reduced-motion:no-preference){.chip,.result{transition:opacity .15s,background .15s}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Demande ionique</h1>
+    <p>Saisir la mesure, lire quel produit ajuster, enregistrer pour l'équipe.</p>
+    <p class="note" id="mode" style="margin:4px 0 0">Vérification de l'accès à l'historique partagé…</p>
+  </header>
+
+  <section class="card band-c" aria-labelledby="h-info">
+    <h2 id="h-info">Informations de la mesure</h2>
+    <div class="body">
+      <div class="row2">
+        <div class="field"><label for="date">Date</label><input id="date" type="date"></div>
+        <div class="field"><label for="heure">Heure</label><input id="heure" type="time"></div>
+      </div>
+      <div><button type="button" id="now">Mettre la date et l'heure actuelles</button></div>
+      <div class="field"><label for="papier">Type de papier</label><input id="papier" type="text" placeholder="ex : Kraft, Test liner" autocomplete="off"></div>
+    </div>
+  </section>
+
+  <section class="card band-a" aria-labelledby="h-pos">
+    <h2 id="h-pos">Sortie Poséidon (eaux clarifiées)</h2>
+    <div class="body">
+      <div class="field">
+        <label for="pos">Valeur mesurée</label>
+        <div class="reading">
+          <input id="pos" type="text" inputmode="decimal" placeholder="-25" autocomplete="off">
+          <button type="button" class="sign" data-sign="pos" aria-label="Inverser le signe">±</button>
+        </div>
+      </div>
+      <div class="ranges" aria-hidden="true">
+        <div class="chip ok" id="pos-ok">Entre<b>-20 et -30</b></div>
+        <div class="chip warn" id="pos-warn">Entre<b>0 et -20</b></div>
+        <div class="chip bad" id="pos-bad">Inférieure<b>à -30</b></div>
+      </div>
+      <div class="result" id="pos-res" hidden aria-live="polite"></div>
+      <div class="timer"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5V8l2.4 1.6"/></svg>Refaire une mesure 2h00 après tout ajustement</div>
+    </div>
+  </section>
+
+  <section class="card band-b" aria-labelledby="h-pit">
+    <h2 id="h-pit">PIT</h2>
+    <div class="body">
+      <div class="field">
+        <label for="pit">Valeur mesurée</label>
+        <div class="reading">
+          <input id="pit" type="text" inputmode="decimal" placeholder="-65" autocomplete="off">
+          <button type="button" class="sign" data-sign="pit" aria-label="Inverser le signe">±</button>
+        </div>
+      </div>
+      <div class="ranges" aria-hidden="true">
+        <div class="chip ok" id="pit-ok">Entre<b>-60 et -70</b></div>
+        <div class="chip warn" id="pit-warn">Entre<b>0 et -60</b></div>
+        <div class="chip bad" id="pit-bad">Inférieure<b>à -70</b></div>
+      </div>
+      <div class="result" id="pit-res" hidden aria-live="polite"></div>
+      <div class="timer"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5V8l2.4 1.6"/></svg>Refaire une mesure 2h00 après tout ajustement</div>
+    </div>
+  </section>
+
+  <section class="card band-c" aria-labelledby="h-act">
+    <h2 id="h-act">Dosages actuels</h2>
+    <div class="body">
+      <div class="row2">
+        <div class="field"><label for="act-poly">Polymère</label><input id="act-poly" type="text" inputmode="decimal" enterkeyhint="next" placeholder="valeur actuelle" autocomplete="off"></div>
+        <div class="field"><label for="act-bub">Bubond 658</label><input id="act-bub" type="text" inputmode="decimal" enterkeyhint="next" placeholder="valeur actuelle" autocomplete="off"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="act-fix">Fixateur</label><input id="act-fix" type="text" inputmode="decimal" enterkeyhint="next" placeholder="valeur actuelle" autocomplete="off"></div>
+        <div class="field"><label for="act-kym">Kymene</label><input id="act-kym" type="text" inputmode="decimal" enterkeyhint="next" placeholder="valeur actuelle" autocomplete="off"></div>
+      </div>
+      <p class="note" style="margin:0">Facultatif. Dosages en place au moment de la mesure (chiffres uniquement). Ces valeurs restent affichées après l'enregistrement.</p>
+    </div>
+  </section>
+
+  <section class="card band-c" aria-labelledby="h-dose">
+    <h2 id="h-dose">Dosages modifiés</h2>
+    <div class="body">
+      <div class="row2">
+        <div class="field"><label for="dose-poly">Polymère</label><input id="dose-poly" type="text" inputmode="decimal" enterkeyhint="next" placeholder="nouvelle valeur" autocomplete="off"></div>
+        <div class="field"><label for="dose-bub">Bubond 658</label><input id="dose-bub" type="text" inputmode="decimal" enterkeyhint="next" placeholder="nouvelle valeur" autocomplete="off"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="dose-fix">Fixateur</label><input id="dose-fix" type="text" inputmode="decimal" enterkeyhint="next" placeholder="nouvelle valeur" autocomplete="off"></div>
+        <div class="field"><label for="dose-kym">Kymene</label><input id="dose-kym" type="text" inputmode="decimal" enterkeyhint="next" placeholder="nouvelle valeur" autocomplete="off"></div>
+      </div>
+      <p class="note" style="margin:0">Facultatif. Renseigner seulement les produits dont le dosage a été modifié, avec la nouvelle valeur (chiffres uniquement). Les champs sont vidés après l'enregistrement.</p>
+    </div>
+  </section>
+
+  <div id="editbar" class="editbar" role="status" hidden>
+    <span id="edittext"></span>
+    <button type="button" id="editcancel">Annuler la modification</button>
+  </div>
+  <button type="button" id="save" class="primary">Enregistrer cette mesure</button>
+  <div id="msg" role="status"></div>
+
+  <section class="card band-c" aria-labelledby="h-hist">
+    <h2 id="h-hist">Historique partagé</h2>
+    <div class="body">
+      <div class="tools">
+        <span class="note grow" id="count"></span>
+        <button type="button" id="xlsx" hidden>Exporter vers Excel</button>
+        <button type="button" id="csv" hidden>Exporter en CSV</button>
+        <button type="button" id="clear" class="del" hidden>Effacer l'historique</button>
+      </div>
+      <div id="state">Chargement de l'historique…</div>
+      <div class="tablewrap" id="tablewrap" hidden>
+        <table>
+          <thead><tr><th>Date</th><th>Papier</th><th>Poséidon</th><th>PIT</th><th>Dosages actuels</th><th>Dosages modifiés</th><th></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p class="note" style="margin:0">Pour corriger une mesure, appuyer sur Modifier : elle remonte dans le formulaire. Les bornes (-20, -30, -60, -70) comptent comme correctes. Une valeur positive est hors schéma : vérifier le signe.</p>
+    </div>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var use = function(n){ return (window.claude && window.claude.use) ? window.claude.use(n) : Promise.resolve(null); };
+
+  /* ---------- Règles du schéma ---------- */
+  function parse(v){
+    v = String(v).trim().replace(',', '.').replace('−','-');
+    if (v === '' || v === '-') return null;
+    var n = Number(v);
+    return isNaN(n) ? NaN : n;
+  }
+  function T(cls, label){ return '<span class="tg '+cls+'">'+label+'</span>'; }
+
+  function poseidon(n){
+    if (n > 0) return {zone:'out', title:'Valeur hors plage', html:'<p>La valeur est positive, le schéma ne la prévoit pas. Vérifier le signe et la mesure.</p>', text:'Valeur positive hors plage : vérifier la mesure.'};
+    if (n >= -30 && n <= -20) return {zone:'ok', title:'Valeur correcte', html:'<p>Ne pas modifier le polymère '+T('nal','Nalco')+'.</p>', text:'Valeur correcte : ne pas modifier le polymère Nalco.'};
+    if (n > -20) return {zone:'warn', title:'Entre 0 et -20', html:'<ul><li><b>Diminuer</b> le polymère '+T('pos','Poséidon')+'</li><li>Puis refaire une mesure après 2 heures.</li></ul>', text:'Diminuer le polymère Poséidon, puis nouvelle mesure après 2 h.'};
+    return {zone:'bad', title:'Inférieure à -30', html:'<ul><li><b>Augmenter</b> le polymère '+T('pos','Poséidon')+'</li><li>Puis refaire une mesure après 2 heures.</li></ul>', text:'Augmenter le polymère Poséidon, puis nouvelle mesure après 2 h.'};
+  }
+  function pit(n){
+    if (n > 0) return {zone:'out', title:'Valeur hors plage', html:'<p>La valeur est positive, le schéma ne la prévoit pas. Vérifier le signe et la mesure.</p>', text:'Valeur positive hors plage : vérifier la mesure.'};
+    if (n >= -70 && n <= -60) return {zone:'ok', title:'Valeur correcte', html:'<p>Ne pas modifier les produits chimiques.</p>', text:'Valeur correcte : ne pas modifier les produits chimiques.'};
+    if (n > -60) return {zone:'warn', title:'Entre 0 et -60', html:'<p>Une de ces actions :</p><ul><li><b>Augmenter</b> le '+T('bub','Bubond 658')+'</li><li>ou <b>diminuer</b> le '+T('fix','fixateur')+'</li><li>ou <b>diminuer</b> le '+T('kym','Kymene')+'</li></ul><p>Refaire une mesure après 2 heures.</p>', text:'Augmenter le Bubond 658, ou diminuer le fixateur, ou diminuer le Kymene. Nouvelle mesure après 2 h.'};
+    return {zone:'bad', title:'Inférieure à -70', html:'<p>Une de ces actions :</p><ul><li><b>Diminuer</b> le '+T('bub','Bubond 658')+'</li><li>ou <b>augmenter</b> le '+T('fix','fixateur')+'</li></ul><p>Refaire une mesure après 2 heures.</p>', text:'Diminuer le Bubond 658, ou augmenter le fixateur. Nouvelle mesure après 2 h.'};
+  }
+  var rules = {pos: poseidon, pit: pit};
+  var current = {pos:null, pit:null};
+
+  function evaluate(key){
+    var raw = $(key).value, n = parse(raw), res = $(key+'-res');
+    ['ok','warn','bad'].forEach(function(z){ $(key+'-'+z).classList.remove('on'); });
+    current[key] = null;
+    if (n === null){ res.hidden = true; return; }
+    if (isNaN(n)){
+      res.hidden = false; res.className = 'result out';
+      res.innerHTML = '<div class="t">Valeur non valide</div><p>Saisir un nombre, par exemple -25.</p>';
+      return;
+    }
+    var r = rules[key](n);
+    if (r.zone !== 'out') $(key+'-'+r.zone).classList.add('on');
+    res.hidden = false; res.className = 'result ' + r.zone;
+    res.innerHTML = '<div class="t">'+r.title+'</div>' + r.html;
+    current[key] = {value: n, zone: r.zone, text: r.text};
+  }
+  ['pos','pit'].forEach(function(k){
+    $(k).addEventListener('input', function(){ evaluate(k); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-sign]'), function(b){
+    b.addEventListener('click', function(){
+      var k = b.getAttribute('data-sign'), el = $(k), v = el.value.trim();
+      el.value = v.charAt(0) === '-' ? v.slice(1) : '-' + v;
+      evaluate(k); el.focus();
+    });
+  });
+
+  /* ---------- Date, heure, papier ---------- */
+  function p2(n){ return String(n).length < 2 ? '0'+n : String(n); }
+  function setNow(){
+    var d = new Date();
+    $('date').value = d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+    $('heure').value = p2(d.getHours())+':'+p2(d.getMinutes());
+  }
+  setNow();
+  $('now').addEventListener('click', setNow);
+  try { $('papier').value = localStorage.getItem('di_papier') || ''; } catch(e){}
+  $('papier').addEventListener('input', function(e){ try { localStorage.setItem('di_papier', e.target.value); } catch(err){} });
+
+  function fmtDate(iso){
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+    return m ? m[3]+'/'+m[2]+'/'+m[1] : (iso || '');
+  }
+  function fmtNum(n){ return (n === null || n === undefined) ? '' : String(n).replace('.', ','); }
+
+  /* ---------- Message d'état ---------- */
+  var msgTimer = null;
+  function say(text, kind){
+    var el = $('msg'); el.textContent = text; el.className = kind || '';
+    clearTimeout(msgTimer);
+    if (kind === 'good') msgTimer = setTimeout(function(){ el.textContent = ''; el.className = ''; }, 4000);
+  }
+
+  /* ---------- Base partagée ---------- */
+  var db = null, user = null, downloads = null, canWrite = true;
+  var docs = [];            // [{id, d}]
+  var names = {};           // id -> nom affiché
+  var armed = null;
+  var editingId = null, stash = null;   // modification d'une mesure de l'historique
+
+  /* Secours : sans base partagée, les mesures restent dans ce navigateur */
+  var LKEY = 'di_local';
+  function localLoad(){ try { return JSON.parse(localStorage.getItem(LKEY)) || []; } catch(e){ return []; } }
+  function localSave(list){ try { localStorage.setItem(LKEY, JSON.stringify(list)); return true; } catch(e){ return false; } }
+  function sortDocs(){ docs.sort(function(a,b){ return a.d.when < b.d.when ? 1 : (a.d.when > b.d.when ? -1 : 0); }); }
+  function localDownload(csv){
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv;charset=utf-8'}));
+    a.download = 'mesures_demande_ionique.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    return Promise.resolve();
+  }
+
+  var FORM_IDS = ['date','heure','papier','pos','pit','act-poly','act-bub','act-fix','act-kym','dose-poly','dose-bub','dose-fix','dose-kym'];
+  function startEdit(row){
+    if (!stash){ stash = {}; FORM_IDS.forEach(function(i){ stash[i] = $(i).value; }); }
+    var d = row.d;
+    editingId = row.id; armed = null;
+    var txt = function(v){ return (v === null || v === undefined) ? '' : String(v); };
+    $('date').value = d.date || ''; $('heure').value = d.heure || ''; $('papier').value = d.papier || '';
+    $('pos').value = txt(d.pos); $('pit').value = txt(d.pit);
+    $('act-poly').value = txt(d.aPoly); $('act-bub').value = txt(d.aBub); $('act-fix').value = txt(d.aFix); $('act-kym').value = txt(d.aKym);
+    $('dose-poly').value = txt(d.dPoly); $('dose-bub').value = txt(d.dBub); $('dose-fix').value = txt(d.dFix); $('dose-kym').value = txt(d.dKym);
+    evaluate('pos'); evaluate('pit');
+    $('editbar').hidden = false;
+    $('edittext').textContent = 'Modification de la mesure du ' + fmtDate(d.date) + (d.heure ? ' à ' + d.heure : '');
+    $('save').textContent = 'Enregistrer les modifications';
+    say('', '');
+    renderHistory();
+    try { window.scrollTo({top: 0, behavior: 'smooth'}); } catch(e){ window.scrollTo(0, 0); }
+  }
+  function endEdit(skipRender){
+    editingId = null;
+    if (stash){ FORM_IDS.forEach(function(i){ $(i).value = stash[i]; }); }
+    stash = null;
+    evaluate('pos'); evaluate('pit');
+    $('editbar').hidden = true;
+    $('save').textContent = 'Enregistrer cette mesure';
+    if (!skipRender) renderHistory();
+  }
+  $('editcancel').addEventListener('click', function(){ endEdit(); say('Modification annulée.', ''); });
+
+  function saveEdit(rec){
+    var id = editingId, upd = {};
+    Object.keys(rec).forEach(function(k){ if (k !== 'ts' && k !== 'by') upd[k] = rec[k]; });
+    if (!db){
+      var row = docs.filter(function(x){ return x.id === id; })[0];
+      if (!row){ say('Cette mesure n’existe plus.', 'err'); endEdit(); return; }
+      var backup = Object.assign({}, row.d);
+      Object.assign(row.d, upd); sortDocs();
+      if (!localSave(docs)){ row.d = backup; sortDocs(); say('Modification impossible : le navigateur bloque le stockage local.', 'err'); return; }
+      endEdit(); say('Mesure modifiée.', 'good');
+      return;
+    }
+    var btn = $('save'); btn.disabled = true;
+    db.collection('mesures').doc(id).update(upd).then(function(){
+      endEdit(); say('Mesure modifiée.', 'good');
+    }, function(e){
+      if (e && e.code === 'not_found') say('Cette mesure a été supprimée entre-temps.', 'err');
+      else if (e && e.code === 'invalid_argument') say('Modification refusée : votre accès ne permet pas d’écrire.', 'err');
+      else say('Modification impossible pour le moment. Réessayez dans un instant.', 'err');
+    }).then(function(){ btn.disabled = false; });
+  }
+
+  function renderHistory(){
+    if (editingId && !docs.some(function(x){ return x.id === editingId; })){
+      endEdit(true); say('La mesure en cours de modification n’existe plus.', 'err');
+    }
+    var tb = $('rows'); tb.innerHTML = '';
+    $('count').textContent = docs.length ? docs.length + (docs.length > 1 ? ' mesures enregistrées' : ' mesure enregistrée') + (db ? '' : ', sur cet appareil seulement') : (db ? '' : 'Mode appareil : mesures non partagées.');
+    $('csv').hidden = !docs.length;
+    $('clear').hidden = !docs.length;
+    $('xlsx').hidden = !docs.length;
+    $('tablewrap').hidden = !docs.length;
+    $('state').hidden = !!docs.length;
+    if (!docs.length) $('state').textContent = 'Aucune mesure enregistrée. Saisissez une valeur puis appuyez sur Enregistrer : la ligne apparaîtra ici pour toute l’équipe.';
+    docs.forEach(function(row){
+      var d = row.d, tr = document.createElement('tr');
+      function cell(cls){ var td = document.createElement('td'); if (cls) td.className = cls; tr.appendChild(td); return td; }
+      var c1 = cell('nowrap'); c1.textContent = fmtDate(d.date) + (d.heure ? ' ' + d.heure : '');
+      var c2 = cell(); c2.textContent = d.papier || '';
+      [['pos','posZone','posText'],['pit','pitZone','pitText']].forEach(function(k){
+        var c = cell();
+        if (d[k[0]] !== null && d[k[0]] !== undefined){
+          var p = document.createElement('span'); p.className = 'pill ' + (d[k[1]] || 'out'); c.appendChild(p);
+          var v = document.createElement('span'); v.className = 'v'; v.textContent = fmtNum(d[k[0]]); c.appendChild(v);
+          var a = document.createElement('span'); a.className = 'a'; a.textContent = d[k[2]] || ''; c.appendChild(a);
+        }
+      });
+      var ca = cell();
+      [['aPoly','Polymère'],['aBub','Bubond 658'],['aFix','Fixateur'],['aKym','Kymene']].forEach(function(k){
+        if (d[k[0]]){
+          var l2 = document.createElement('span'); l2.className = 'a'; l2.style.marginTop = '0';
+          l2.textContent = k[1] + ' : ' + d[k[0]]; ca.appendChild(l2);
+        }
+      });
+      var cd = cell();
+      [['dPoly','Polymère'],['dBub','Bubond 658'],['dFix','Fixateur'],['dKym','Kymene']].forEach(function(k){
+        if (d[k[0]]){
+          var l = document.createElement('span'); l.className = 'a'; l.style.marginTop = '0';
+          l.textContent = k[1] + ' : ' + d[k[0]]; cd.appendChild(l);
+        }
+      });
+      if (editingId === row.id) tr.className = 'editing';
+      var c6 = cell();
+      var wrap = document.createElement('div'); wrap.className = 'rowbtns'; c6.appendChild(wrap);
+      if (!db || canWrite){
+        var eb = document.createElement('button'); eb.type = 'button'; eb.className = 'del'; eb.textContent = 'Modifier';
+        eb.addEventListener('click', function(){ startEdit(row); });
+        wrap.appendChild(eb);
+      }
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'del'; b.textContent = 'Supprimer';
+      b.addEventListener('click', function(){
+        if (armed !== row.id){ armed = row.id; renderHistory(); return; }
+        armed = null;
+        if (!db){
+          docs = docs.filter(function(x){ return x.id !== row.id; });
+          localSave(docs); renderHistory(); say('Mesure supprimée.', 'good'); return;
+        }
+        db.collection('mesures').doc(row.id).delete().then(function(){ say('Mesure supprimée.', 'good'); },
+          function(){ say('Suppression refusée pour ce compte.', 'err'); });
+      });
+      if (armed === row.id){ b.classList.add('armed'); b.textContent = 'Confirmer ?'; }
+      wrap.appendChild(b);
+      tb.appendChild(tr);
+    });
+  }
+
+  function resolveNames(){
+    if (!user) return;
+    var ids = [], seen = {};
+    docs.forEach(function(r){ var i = r.d.by; if (i && !seen[i]){ seen[i] = 1; ids.push(i); } });
+    if (!ids.length) return;
+    user.profiles(ids).then(function(ps){
+      ids.forEach(function(i){ names[i] = (ps[i] && ps[i].name) || 'Un collègue'; });
+      renderHistory();
+    });
+  }
+
+  function loadHistory(){
+    var timer = setTimeout(function(){
+      $('state').hidden = false;
+      $('state').textContent = 'L’historique n’est pas joignable pour le moment. Les données déjà affichées peuvent être en retard.';
+    }, 10000);
+    db.collection('mesures').orderBy('when', 'desc').limit(300).onSnapshot(function(snap){
+      if (!snap.metadata.fromCache) clearTimeout(timer);
+      docs = snap.docs.map(function(s){ return {id: s.id, d: s.data()}; });
+      renderHistory(); resolveNames();
+    }, function(){
+      clearTimeout(timer);
+      $('state').hidden = false;
+      $('state').textContent = 'L’historique n’est plus accessible avec ce compte.';
+    });
+  }
+
+  $('save').addEventListener('click', function(){
+    if (db && !canWrite){ say('Votre accès est en lecture seule. Demandez l’accès Contributeur au propriétaire de la page.', 'err'); return; }
+    if (!current.pos && !current.pit){ say('Saisir au moins une valeur valide (Poséidon ou PIT).', 'err'); return; }
+    var date = $('date').value, heure = $('heure').value;
+    if (!date){ setNow(); date = $('date').value; heure = $('heure').value; }
+    var rec = {
+      ts: Date.now(),
+      when: date + ' ' + (heure || '00:00'),
+      date: date, heure: heure || '',
+      papier: $('papier').value.trim(),
+      pos: current.pos ? current.pos.value : null, posZone: current.pos ? current.pos.zone : null, posText: current.pos ? current.pos.text : null,
+      pit: current.pit ? current.pit.value : null, pitZone: current.pit ? current.pit.zone : null, pitText: current.pit ? current.pit.text : null,
+      aPoly: $('act-poly').value.trim() || null, aBub: $('act-bub').value.trim() || null,
+      aFix: $('act-fix').value.trim() || null, aKym: $('act-kym').value.trim() || null,
+      dPoly: $('dose-poly').value.trim() || null, dBub: $('dose-bub').value.trim() || null,
+      dFix: $('dose-fix').value.trim() || null, dKym: $('dose-kym').value.trim() || null,
+      by: null
+    };
+    if (editingId){ saveEdit(rec); return; }
+    if (!db){
+      docs.push({id: 'l' + rec.ts, d: rec}); sortDocs();
+      if (!localSave(docs)){ docs.shift(); say('Enregistrement impossible : le navigateur bloque le stockage local. Utiliser l’export CSV.', 'err'); return; }
+      renderHistory();
+      say('Mesure enregistrée sur cet appareil.', 'good');
+      $('pos').value = ''; $('pit').value = ''; evaluate('pos'); evaluate('pit'); setNow();
+      ['dose-poly','dose-bub','dose-fix','dose-kym'].forEach(function(i){ $(i).value = ''; });
+      return;
+    }
+    var btn = $('save'); btn.disabled = true;
+    var idp = user ? user.id() : Promise.resolve(null);
+    idp.then(function(id){
+      rec.by = id || null;
+      return db.collection('mesures').add(rec);
+    }).then(function(){
+      say('Mesure enregistrée.', 'good');
+      $('pos').value = ''; $('pit').value = ''; evaluate('pos'); evaluate('pit'); setNow();
+      ['dose-poly','dose-bub','dose-fix','dose-kym'].forEach(function(i){ $(i).value = ''; });
+    }, function(e){
+      if (e && e.code === 'invalid_argument') say('Enregistrement refusé : votre accès ne permet pas d’écrire. Demandez l’accès Contributeur.', 'err');
+      else if (e && e.code === 'quota_exceeded') say('La base est pleine. Exportez en CSV puis supprimez d’anciennes mesures.', 'err');
+      else say('Enregistrement impossible pour le moment. Réessayez dans un instant.', 'err');
+    }).then(function(){ btn.disabled = false; });
+  });
+
+  $('csv').addEventListener('click', function(){
+    if (!docs.length) return;
+    var q = function(v){ return '"' + String(v === null || v === undefined ? '' : v).replace(/"/g, '""') + '"'; };
+    var rows = [['Date','Heure','Type de papier','Demande ionique Poséidon','Action Poséidon','Demande ionique PIT','Action PIT','Polymère actuel','Bubond 658 actuel','Fixateur actuel','Kymene actuel','Polymère modifié','Bubond 658 modifié','Fixateur modifié','Kymene modifié','Saisi par']];
+    docs.forEach(function(r){ var d = r.d;
+      rows.push([fmtDate(d.date), d.heure, d.papier, fmtNum(d.pos), d.posText, fmtNum(d.pit), d.pitText, d.aPoly, d.aBub, d.aFix, d.aKym, d.dPoly, d.dBub, d.dFix, d.dKym, d.by ? (names[d.by] || '') : '']);
+    });
+    var csv = '﻿' + rows.map(function(r){ return r.map(q).join(';'); }).join('\r\n');
+    (downloads ? downloads.save({filename: 'mesures_demande_ionique.csv', data: csv}) : localDownload(csv)).then(function(){ say('Export enregistré.', 'good'); },
+      function(e){ if (!e || e.code !== 'declined') say('Export impossible dans cette vue.', 'err'); });
+  });
+
+  /* ---------- Export Excel : un seul classeur, une feuille « Historique » + une feuille par jour ---------- */
+  var XHEAD = ['Date','Heure','Type de papier','Demande ionique Poséidon','Zone Poséidon','Action Poséidon','Demande ionique PIT','Zone PIT','Action PIT','Polymère actuel','Bubond 658 actuel','Fixateur actuel','Kymene actuel','Polymère modifié','Bubond 658 modifié','Fixateur modifié','Kymene modifié'];
+  var ZONES = {ok:'Correcte', warn:'Trop haute', bad:'Trop basse', out:'Hors schéma'};
+  function numOrText(v){
+    if (v === null || v === undefined || v === '') return '';
+    var n = Number(String(v).trim().replace(',', '.'));
+    return isNaN(n) ? String(v) : n;
+  }
+  function measure(v){ return (v === null || v === undefined) ? '' : v; }
+  function xrow(d){
+    return [fmtDate(d.date), d.heure || '', d.papier || '',
+      measure(d.pos), d.posZone ? (ZONES[d.posZone] || '') : '', d.posText || '',
+      measure(d.pit), d.pitZone ? (ZONES[d.pitZone] || '') : '', d.pitText || '',
+      numOrText(d.aPoly), numOrText(d.aBub), numOrText(d.aFix), numOrText(d.aKym),
+      numOrText(d.dPoly), numOrText(d.dBub), numOrText(d.dFix), numOrText(d.dKym)];
+  }
+  function localDownloadBlob(blob, name){
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    return Promise.resolve();
+  }
+  $('xlsx').addEventListener('click', function(){
+    if (!docs.length) return;
+    if (typeof XLSX === 'undefined'){ say('Export Excel indisponible : la bibliothèque Excel n’a pas pu se charger. Utiliser l’export CSV.', 'err'); return; }
+    var list = docs.slice().sort(function(a, b){ return a.d.when < b.d.when ? -1 : (a.d.when > b.d.when ? 1 : 0); });
+    var wb = XLSX.utils.book_new();
+    function sheet(rows){
+      var ws = XLSX.utils.aoa_to_sheet([XHEAD].concat(rows));
+      ws['!cols'] = XHEAD.map(function(h, i){ return {wch: (i === 5 || i === 8) ? 50 : (i === 2 ? 20 : 17)}; });
+      return ws;
+    }
+    XLSX.utils.book_append_sheet(wb, sheet(list.map(function(r){ return xrow(r.d); })), 'Historique');
+    var byDay = {}, days = [];
+    list.forEach(function(r){
+      var k = r.d.date || 'Sans date';
+      if (!byDay[k]){ byDay[k] = []; days.push(k); }
+      byDay[k].push(xrow(r.d));
+    });
+    days.forEach(function(k){
+      var name = k === 'Sans date' ? k : fmtDate(k).replace(/\//g, '-');
+      XLSX.utils.book_append_sheet(wb, sheet(byDay[k]), name);
+    });
+    var out = XLSX.write(wb, {bookType: 'xlsx', type: 'array'});
+    var blob = new Blob([out], {type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+    var fname = 'mesures_demande_ionique.xlsx';
+    (downloads ? downloads.save({filename: fname, data: blob}) : localDownloadBlob(blob, fname)).then(function(){
+      say('Fichier Excel prêt.', 'good');
+    }, function(e){
+      if (!e || e.code !== 'declined') say('Export Excel impossible dans cette vue.', 'err');
+    });
+  });
+
+  var clearArmed = false, clearTimer = null;
+  function resetClear(){
+    clearArmed = false; clearTimeout(clearTimer);
+    var b = $('clear'); b.classList.remove('armed'); b.textContent = 'Effacer l’historique';
+  }
+  $('clear').addEventListener('click', function(){
+    var b = $('clear');
+    if (!clearArmed){
+      clearArmed = true; b.classList.add('armed');
+      b.textContent = db ? 'Confirmer : tout effacer pour tout le monde ?' : 'Confirmer : tout effacer ?';
+      clearTimer = setTimeout(resetClear, 6000);
+      return;
+    }
+    resetClear();
+    if (!db){ docs = []; localSave(docs); renderHistory(); say('Historique effacé.', 'good'); return; }
+    if (!canWrite){ say('Votre accès est en lecture seule : suppression impossible.', 'err'); return; }
+    var ids = docs.map(function(r){ return r.id; });
+    b.disabled = true;
+    Promise.all(ids.map(function(id){ return db.collection('mesures').doc(id).delete(); })).then(function(){
+      say('Historique effacé.', 'good');
+    }, function(){
+      say('Suppression refusée ou incomplète pour ce compte.', 'err');
+    }).then(function(){ b.disabled = false; });
+  });
+
+  /* ---------- Démarrage : la page marche seule, le partage s'allume ensuite ---------- */
+  Promise.all([use('db'), use('user'), use('downloads')]).then(function(r){
+    db = r[0]; user = r[1]; downloads = r[2];
+    $('mode').textContent = db ? 'Historique partagé actif.' : 'Mode appareil : historique non partagé. Pour le partager, ouvrir la page depuis l’application Claude.';
+    if (!db){
+      docs = localLoad(); sortDocs(); renderHistory();
+      $('count').textContent = 'Mode appareil : les mesures restent dans ce navigateur et ne sont pas partagées.';
+      return;
+    }
+    var cw = user ? user.can('data.write') : Promise.resolve(null);
+    cw.then(function(v){
+      if (v === false){ canWrite = false; $('save').disabled = true; say('Accès en lecture seule : vous pouvez consulter l’historique mais pas enregistrer.', ''); }
+    });
+    loadHistory();
+  });
+})();
+</script>
+
+</body></html>
